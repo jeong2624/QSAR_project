@@ -1,23 +1,98 @@
-## Project name : QSAR (Quantitative Structure Activity Relationship) model for the relationship between PTP1B Inhibitor and IC50 value
+# QSAR model for the relationship between PTP1B inhibitors and IC50 values
 
-#### Project time : 2021.11.09 - 2021.12.17
+Quantitative Structure-Activity Relationship (QSAR) modeling of PTP-1B inhibitors
 
-#### Description :
-* The project was conducted as part of "Advanced chemoinformatics" class in the Department of Bioinformatics at Soongsil University, Korea.
-* The purpose of this project is to build linear regression model by using "[pyqsar](https://onlinelibrary.wiley.com/doi/abs/10.1002/bkcs.11638)" module in python
-* According to this project, I want to create a model that represents the relationship between the PTP-1B inhibitor and the IC50 value.
-* We obtained the data from the [reference paper](https://www.tandfonline.com/doi/abs/10.1080/10799893.2020.1759092) below.
-  
-"Quantitative structure-activity relationship (QSAR) and design of novel ligands that demonstrate high potency and target selectivity as protein tyrosine phosphatase 1B (PTP 1B) inhibitors as an effective strategy used to model anti-diabetic agents", David Ebuka Arthur et al. (2020)
+![Python](https://img.shields.io/badge/Python-3.9.10-3776AB?style=flat-square&logo=python&logoColor=white)
+![RDKit](https://img.shields.io/badge/RDKit-2021.09.4-3EC6E0?style=flat-square)
+![PaDEL](https://img.shields.io/badge/PaDEL-2.21-6C63FF?style=flat-square)
 
-* To obtain an SDF file for PTP 1B inhibitors, we utilized the PubChem database by using the Substance ID (SID) number.
-* For building QSAR model, we used PaDEL to generate descriptor.
+**Project period**: 2021.11.09 – 2021.12.17
 
-  
-#### Software & Package version
-* Python 3.9.10
-* PaDEL 2.21
-* [pyqsar](https://github.com/crong-k/pyqsar_tutorial)
-* rdkit 2021.09.4
+## Background
 
+- Diabetes and obesity are caused by a disrupted energy homeostasis, and existing treatments are limited by insulin and leptin resistance.
+- PTP1B regulates the insulin and leptin signaling pathways, making it a candidate target for treating obesity and diabetes.
+- **Goal**: build a model of the relationship between PTP-1B inhibitors and their IC50 values to support drug development.
 
+## Study Design
+
+1. **Data collection**
+   - 97 PTP-1B inhibitors reported in the reference paper ([Arthur et al., 2020](https://doi.org/10.1080/10799893.2020.1759092)) were used.
+   - 3D SDF files were downloaded from PubChem using Substance ID (SID) numbers.
+2. **Descriptor calculation**
+   - 2D descriptors were calculated with PaDEL. Standardization and the MM2 force field step were skipped because the SDF files were 3D.
+   - The end point was the pIC50 value from the reference paper.
+3. **Model development**
+   - Built in a Jupyter notebook (Python 3) with the "[pyqsar](https://onlinelibrary.wiley.com/doi/abs/10.1002/bkcs.11638)" module.
+   - 10 descriptors, 1,000 training iterations, and 5-fold cross validation. Other parameters follow the pyQSAR tutorial.
+4. **Model comparison**: compared with the reference model using the threshold values of the reference paper.
+5. **Outlier analysis**: molecules with a squared prediction error greater than 3 were defined as outliers, and their common structure was examined with RDKit.
+6. **Remodeling**: the model was rebuilt without the outliers and compared with the reference model.
+
+## Results
+
+| Metric | Reference paper (GFA-MLR) | pyQSAR model | pyQSAR model (outliers removed) |
+|---|---|---|---|
+| R² | 0.7604 | 0.8191 | 0.8981 |
+| Q² | 0.6653 (LOO) | 0.8018 (5-fold CV) | 0.8811 (5-fold CV) |
+| R² − Q² | 0.1251 | 0.0173 | 0.0171 |
+| RMSE (CV) | – | 0.8772 | 0.6586 |
+
+Thresholds used in the reference paper: R² ≥ 0.6, Q² > 0.5, R² − Q² ≤ 0.3.
+
+<details>
+<summary><b>pyQSAR model equation (10 descriptors)</b></summary>
+
+```
+pIC50 = 0.45134884
+        - 1.7222851  (ATSC3c)
+        + 3.17791184 (ETA_dEpsilon_A)
+        + 7.69710481 (SpMin5_Bhv)
+        + 1.71030924 (VR2_DzZ)
+        + 1.65891677 (VR2_Dzp)
+        + 2.1555729  (maxHBint3)
+        - 2.54643557 (nHBint4)
+        - 5.2441163  (nT8Ring)
+        + 4.74055064 (nTRing)
+        - 4.12663419 (piPC5)
+```
+
+</details>
+
+- **Outliers**: 7 molecules had a squared error greater than 3 (SID 170484987, 170484863, 170484851, 170484925, 170484918, 170485140, 170485014), and their common substructure was identified with RDKit.
+- **Remodeling**: the model built without outliers showed higher R² and Q² and a lower cross-validation RMSE than the initial model.
+
+## Discussion
+
+**Limitations**
+- pyQSAR could not split the data into training and test sets beforehand, so the training/validation split of the k-fold cross validation was used in place of a test set.
+- Some of the 97 entries had duplicated PubChem CIDs, and some CIDs were not available in PubChem.
+- PubChem did not provide 2D SDF files for the SIDs, so the reference conditions (2D SDF with the MM+ force field) could not be reproduced.
+
+**Future work**
+- Validate how the inhibitors actually bind to PTP-1B, including molecular docking of the outlier molecules.
+
+## Conclusion
+
+A QSAR model built with pyQSAR from 97 PTP1B inhibitors showed higher R² and Q² and a smaller R² − Q² gap than the reference model, and may help in developing drugs for diabetes and obesity.
+
+## Reference
+
+David Ebuka Arthur, Stephen Ejeh, Adamu Uzairu (2020). *Quantitative structure-activity relationship (QSAR) and design of novel ligands that demonstrate high potency and target selectivity as protein tyrosine phosphatase 1B (PTP 1B) inhibitors as an effective strategy used to model anti-diabetic agents.* Journal of Receptors and Signal Transduction, 40(6), 501–520. [https://doi.org/10.1080/10799893.2020.1759092](https://doi.org/10.1080/10799893.2020.1759092)
+
+## Repository Files
+
+| File | Description |
+|---|---|
+| `QSAR_project.ipynb` | Main notebook (QSAR model building) |
+| `PTP-1B_inhibitors.sdf` | PTP 1B inhibitor structures (SDF) |
+| `QSAR_raw_data.csv` | Raw data |
+| `QSAR_input_file.csv` | Input file for model building |
+| `chemoinformatics.yml` | Environment file |
+
+## Software & Package Versions
+
+- Python 3.9.10
+- PaDEL 2.21
+- [pyqsar](https://github.com/crong-k/pyqsar_tutorial)
+- rdkit 2021.09.4

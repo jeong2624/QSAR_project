@@ -23,7 +23,7 @@ Quantitative Structure-Activity Relationship (QSAR) modeling of PTP-1B inhibitor
    - 2D descriptors were calculated with PaDEL. Standardization and the MM2 force field step were skipped because the SDF files were 3D.
    - The end point was the pIC50 value from the reference paper.
 3. **Model development**
-   - Built in a Jupyter notebook (Python 3) with the "[pyqsar](https://onlinelibrary.wiley.com/doi/abs/10.1002/bkcs.11638)" module.
+   - Built in a Jupyter notebook (Python 3) with the "[PyQSAR](https://onlinelibrary.wiley.com/doi/abs/10.1002/bkcs.11638)" module.
    - 10 descriptors, 1,000 training iterations, and 5-fold cross validation. Other parameters follow the pyQSAR tutorial.
 4. **Model comparison**: compared with the reference model using the threshold values of the reference paper.
 5. **Outlier analysis**: molecules with a squared prediction error greater than 3 were defined as outliers, and their common structure was examined with RDKit.
@@ -94,5 +94,5 @@ David Ebuka Arthur, Stephen Ejeh, Adamu Uzairu (2020). *Quantitative structure-a
 
 - Python 3.9.10
 - PaDEL 2.21
-- [pyqsar](https://github.com/crong-k/pyqsar_tutorial)
+- PyQSAR
 - rdkit 2021.09.4

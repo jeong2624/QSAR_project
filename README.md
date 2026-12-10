@@ -94,5 +94,5 @@ David Ebuka Arthur, Stephen Ejeh, Adamu Uzairu (2020). *Quantitative structure-a
 
 - Python 3.9.10
 - PaDEL 2.21
-- PyQSAR
+- PyQSAR 1.0.0
 - rdkit 2021.09.4

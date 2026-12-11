@@ -70,7 +70,31 @@ pIC50 = 0.45134884
 
 </details>
 
-- **Outliers**: 7 molecules had a squared error greater than 3 (SID 170484987, 170484863, 170484851, 170484925, 170484918, 170485140, 170485014), and their common substructure was identified with RDKit.
+### Outlier molecules
+
+Seven molecules had a squared error greater than 3. Their common substructure was identified with RDKit.
+
+<table>
+  <tr>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/outlier_molecules_dark.svg">
+        <img src="./assets/outlier_molecules_light.svg" width="480" alt="Structures of the seven outlier molecules with their SID numbers">
+      </picture>
+    </td>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/common_substructure_dark.svg">
+        <img src="./assets/common_substructure_light.svg" width="300" alt="Common substructure of the outlier molecules">
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Outlier molecules (SID)</sub></td>
+    <td align="center"><sub>Common substructure</sub></td>
+  </tr>
+</table>
+
 - **Remodeling**: the model built without outliers showed higher R² and Q² and a lower cross-validation RMSE than the initial model.
 
 ## Discussion
@@ -98,7 +122,7 @@ A QSAR model built with PyQSAR from 97 PTP1B inhibitors showed higher R² and Q�
 | `QSAR_raw_data.csv` | Raw data |
 | `QSAR_input_file.csv` | Input file for model building |
 | `chemoinformatics.yml` | Environment file |
-| `assets/` | Workflow figures used in this README |
+| `assets/` | Workflow and structure figures used in this README |
 
 ## Software & Package Versions
 

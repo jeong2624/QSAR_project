@@ -77,7 +77,7 @@ pIC50 = 0.45134884
 
 **Limitations**
 - **Small dataset**: only 97 compounds were available, which is small for model training and limits how well the results can be generalized.
-- **No separate test set**: PyQSAR could not split the data into training and test sets beforehand, and the small sample size made a separate hold-out set impractical, so the validation folds of the 5-fold cross validation were used in place of a test set.
+- **No separate test set**: given the small sample size, the data were not split into training and test sets beforehand. The validation folds of the 5-fold cross validation were used in place of a test set, so the performance was not assessed on a fully independent set.
 - Some of the 97 entries had duplicated PubChem CIDs, and some CIDs were not available in PubChem.
 - PubChem did not provide 2D SDF files for the SIDs, so the reference conditions (2D SDF with the MM+ force field) could not be reproduced.
 

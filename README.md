@@ -114,13 +114,13 @@ A QSAR model built with PyQSAR from 97 PTP1B inhibitors showed higher RÂ² and QÂ
 
 ## Repository Files
 
-| File | Description |
+| Path | Description |
 |---|---|
-| `QSAR_project.ipynb` | Main notebook (QSAR model building) |
-| `PTP-1B_inhibitors.sdf` | PTP 1B inhibitor structures (SDF) |
-| `QSAR_raw_data.csv` | Raw data |
-| `QSAR_input_file.csv` | Input file for model building |
-| `chemoinformatics.yml` | Environment file |
+| `qsar_project.ipynb` | Main notebook (QSAR model building) |
+| `data/ptp1b_inhibitors.sdf` | PTP 1B inhibitor structures (SDF) |
+| `data/qsar_raw_data.csv` | Raw data |
+| `data/qsar_input_file.csv` | Input file for model building |
+| `environment.yml` | Environment file |
 | `assets/` | Workflow and structure figures used in this README |
 
 ## Software & Package Versions

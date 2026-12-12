@@ -1,12 +1,12 @@
 # QSAR model for the relationship between PTP1B inhibitors and IC50 values
 
+**Graduate Course 2021 Fall, Personal project at Advanced Chemoinformatics**
+
 Quantitative Structure-Activity Relationship (QSAR) modeling of PTP-1B inhibitors
 
 ![Python](https://img.shields.io/badge/Python-3.9.10-3776AB?style=flat-square&logo=python&logoColor=white)
 ![RDKit](https://img.shields.io/badge/RDKit-2021.09.4-3EC6E0?style=flat-square)
 ![PaDEL](https://img.shields.io/badge/PaDEL-2.21-6C63FF?style=flat-square)
-
-**Project period**: 2021.11.09 – 2021.12.17
 
 ## Background
 
@@ -74,26 +74,25 @@ pIC50 = 0.45134884
 
 Seven molecules had a squared error greater than 3. Their common substructure was identified with RDKit.
 
-<table>
-  <tr>
-    <td align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/outlier_molecules_dark.svg">
-        <img src="./assets/outlier_molecules_light.svg" width="480" alt="Structures of the seven outlier molecules with their SID numbers">
-      </picture>
-    </td>
-    <td align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/common_substructure_dark.svg">
-        <img src="./assets/common_substructure_light.svg" width="300" alt="Common substructure of the outlier molecules">
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Outlier molecules (SID)</sub></td>
-    <td align="center"><sub>Common substructure</sub></td>
-  </tr>
-</table>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/outlier_molecules_dark.svg">
+  <img src="./assets/outlier_molecules_light.svg" width="860" alt="Structures of the seven outlier molecules with their SID numbers">
+</picture>
+
+<sub>Outlier molecules (SID)</sub>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/common_substructure_dark.svg">
+  <img src="./assets/common_substructure_light.svg" width="460" alt="Common substructure of the outlier molecules">
+</picture>
+
+<sub>Common substructure</sub>
+
+</div>
 
 - **Remodeling**: the model built without outliers showed higher R² and Q² and a lower cross-validation RMSE than the initial model.
 
